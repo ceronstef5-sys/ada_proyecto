@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Formulario – Motores STF</title>
+  <link rel="stylesheet" href="velvet.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="logo-icon">🏁</div>
+    <h1 class="nombre-empresa">Motores STF</h1>
+    <p class="slogan">Autos con alma, elegancia sin límites</p>
+  </header>
+ 
+
+  <section class="form-section">
+    <h2>🏁 Contáctanos</h2>
+    <div class="formulario">
+      <input type="text"  id="nombre"   placeholder="Tu nombre completo" />
+      <input type="email" id="correo"   placeholder="Tu correo electrónico" />
+      <input type="tel"   id="telefono" placeholder="Teléfono" />
+      <input type="text"  id="auto"     placeholder="Auto de interés o auto a vender" />
+      <select id="operacion">
+        <option value="">¿Qué deseas hacer?</option>
+        <option value="comprar">Comprar un auto</option>
+        <option value="vender">Vender mi auto</option>
+      </select>
+      <textarea id="mensaje" placeholder="Cuéntanos más sobre lo que buscas..." rows="4"></textarea>
+      <button onclick="enviarFormulario()">Enviar solicitud 🏁</button>
+      <p id="confirmacion" class="confirmacion"></p>
+    </div>
+  </section>
+   <nav class="navbar">
+    <a href="vl_pickups.html" class="nav-item">🛻 Pickups</a>
+    <a href="vl_clasicos.html" class="nav-item">🏛️ Clásicos</a>
+    <a href="vl_deportivos.html" class="nav-item">🏎️ Deportivos</a>
+    <a href="vl_suvs.html" class="nav-item">🚙 SUVs</a>
+  </nav>
+  <footer>
+    <span class="icon-footer">🏁</span>
+    <p>Motores STF</p>
+  </footer>
+
+  <script>
+    function enviarFormulario() {
+      var nombre    = document.getElementById('nombre').value;
+      var correo    = document.getElementById('correo').value;
+      var operacion = document.getElementById('operacion').value;
+      var mensaje   = document.getElementById('confirmacion');
+
+      if (nombre === '' || correo === '' || operacion === '') {
+        mensaje.style.color = '#c47fb0';
+        mensaje.textContent = 'Por favor completa tu nombre, correo y tipo de operación.';
+        return;
+      }
+
+      mensaje.style.color = '#e8a8cc';
+      mensaje.textContent = '¡Gracias, ' + nombre + '! Te contactaremos muy pronto 🏁';
+
+      document.getElementById('nombre').value    = '';
+      document.getElementById('correo').value    = '';
+      document.getElementById('telefono').value  = '';
+      document.getElementById('auto').value      = '';
+      document.getElementById('operacion').value = '';
+      document.getElementById('mensaje').value   = '';
+    }
+  </script>
+</body>
+</html>
